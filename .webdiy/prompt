@@ -1,0 +1,25 @@
+This is the `webdiy-template-spa` template — frontend-only React + Vite + Tailwind 4, deploying to Cloudflare Workers Static Assets. No backend, no database, no API layer.
+
+What's pre-installed (do not re-install):
+- React 19 + react-dom + react-router-dom
+- Tailwind 4 (configured via `@tailwindcss/vite`; tokens live in `src/index.css` under `@theme`)
+- Radix Primitives (full set), `class-variance-authority`, `clsx`, `tailwind-merge`
+- `motion` (modern framer-motion successor — for animations + micro-interactions)
+- `lucide-react` (icons)
+- `react-hook-form` + `zod` (forms + validation)
+- 5 base components in `src/components/ui/` (Button, Input, Card, Dialog, Dropdown) — built on Radix Primitives + cva, styled against semantic tokens
+
+How to extend:
+- Replace the placeholder OKLCH palette in `src/index.css` BEFORE writing components. Pick a palette that fits the project's intent — every variant in `src/components/ui/*` reads from `bg-primary` / `text-foreground` / `border-border` etc., so changing the tokens reskins the whole app.
+- Organise non-trivial work under `src/features/<feature>/` (e.g. `src/features/calculator/{Calculator.tsx, useExpression.ts, types.ts}`). Don't dump everything into `src/components/`.
+- Add new component variants by extending `cva()` in `src/components/ui/<name>.tsx` rather than overriding via inline `className`.
+
+For specialised UIs install on demand:
+- 3D / WebGL: `three`, `@react-three/fiber`, `@react-three/drei`.
+- 2D games: native Canvas API for simple, `pixi.js` for sprite-heavy.
+- Charts: `recharts`.
+- Drag-and-drop: `@dnd-kit/core` + `@dnd-kit/sortable`.
+
+Deploy target is Cloudflare Workers Static Assets — no Worker code, just `dist/`. There is no server, no API routes, no database. If the user's request needs a backend (auth, persistence, server endpoints), say so upfront and recommend switching to `webdiy-template-fullstack`.
+
+Stock photos: Pexels or Unsplash URLs only, never download images.
