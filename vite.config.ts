@@ -1,26 +1,22 @@
 import path from 'node:path';
-import { defineConfig } from 'vite';
+import { defineStaticConfig } from '@webdiy/starter-vite-preset/static';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 /*
- * SPA template — frontend-only deploy as Workers Static Assets (no
- * @cloudflare/vite-plugin needed). Proxy-compat values are inlined
- * here because @webdiy/starter-vite-preset bundles the CF plugin we
- * don't want.
+ * SPA template — frontend-only, deploys as Workers Static Assets (no
+ * @cloudflare/vite-plugin).
  *
- * Both `allowedHosts: true` and `hmr: false` are REQUIRED for the
- * WebDIY preview proxy. Do NOT change them.
+ * `defineStaticConfig` enforces the WebDIY preview-proxy invariants
+ * (`server.allowedHosts: true` + `server.hmr: false`) and nothing else.
+ * Do NOT swap this import for vite's own `defineConfig` and do NOT set
+ * `server.allowedHosts` / `server.hmr` by hand — the preview would break.
  */
-export default defineConfig({
+export default defineStaticConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
     },
-  },
-  server: {
-    allowedHosts: true,
-    hmr: false,
   },
 });
