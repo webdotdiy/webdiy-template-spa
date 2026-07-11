@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "check": "tsc -b",
     "preview": "vite preview",
     "lint": "eslint .",
     "deploy": "pnpm run build && wrangler deploy"
@@ -33,7 +34,7 @@
     "@radix-ui/react-tabs": "^1.1.0",
     "@radix-ui/react-toast": "^1.2.0",
     "@radix-ui/react-tooltip": "^1.2.0",
-    "@webdiy/starter-vite-preset": "^1.1.0",
+    "@webdiy/starter-vite-preset": "^1.2.0",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
     "lucide-react": "^1.24.0",

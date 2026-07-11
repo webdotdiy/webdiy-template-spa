@@ -22,4 +22,6 @@ For specialised UIs install on demand:
 
 Deploy target is Cloudflare Workers Static Assets — no Worker code, just `dist/`. There is no server, no API routes, no database. If the user's request needs a backend (auth, persistence, server endpoints), say so upfront and recommend switching to `webdiy-template-fullstack`.
 
+Typecheck with `pnpm check` (runs `tsc -b`). A bare `tsc --noEmit` silently checks NOTHING here — the root tsconfig is solution-style (project references only), and `--noEmit` with no files is a no-op.
+
 Stock photos: Pexels or Unsplash URLs only, never download images.
