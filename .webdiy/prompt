@@ -6,7 +6,7 @@ What's pre-installed (do not re-install):
 - Radix Primitives (full set), `class-variance-authority`, `clsx`, `tailwind-merge`
 - `motion` (modern framer-motion successor — for animations + micro-interactions)
 - `lucide-react` (icons)
-- `react-hook-form` + `zod` (forms + validation)
+- `react-hook-form` + `zod` + `@hookform/resolvers` (forms + validation; zodResolver wires the two)
 - 5 base components in `src/components/ui/` (Button, Input, Card, Dialog, Dropdown) — built on Radix Primitives + cva, styled against semantic tokens
 
 How to extend:
